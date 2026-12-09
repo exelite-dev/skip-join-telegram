@@ -28,7 +28,8 @@ def parse_start_link(value: str) -> StartLink:
     argument = query.get("start", [""])[0]
     if not argument:
         raise ValueError("The link must include a non-empty start argument")
-    return StartLink(bot=match.group(1).lower(), argument=argument, url=match.group(0))
+    bot_name = match.group(1).lower()
+    return StartLink(bot=bot_name, argument=argument, url=f"https://t.me/{bot_name}?start={argument}")
 
 
 def extract_bot_start_links_with_labels(message: object) -> list[StartLink]:

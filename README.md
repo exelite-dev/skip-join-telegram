@@ -1,4 +1,4 @@
-<div align="center">
+﻿<div align="center">
 
 # ⚡ fuckjoin
 
@@ -146,6 +146,20 @@ python -m src
 | `/add_user <user_id>` | Admins Only | Grants bot access to a user |
 | `/remove_user <user_id>` | Admins Only | Revokes a user's bot access |
 | `/cleanup` | Admins Only (or Saved Messages) | Leaves all joined channels, deletes chats with and blocks every bot it used |
+
+---
+
+## 🤖 Public Bot Frontend (`run_bot.py` / `bot/`)
+
+In addition to the standalone Telethon userbot (`python -m app`), this project includes an **aiogram 3 Bot API frontend** (`python run_bot.py`) for public multi-user deployment:
+
+- **Dual-Mode Delivery (`/mode`):**
+  - ⚡ **Fast Mode (Vault Channel):** Copies media server-side to a private channel with instant links, one-tap delete/keep buttons, and automatic 24h TTL cleanup.
+  - 🐢 **Direct Mode (Telethon Stream):** Streams chunks directly from Telethon into Bot API without disk writes or holding the file in RAM.
+- **Auto-Reaction & Verification:** Automatically reacts to recent channel posts when required and clicks inline verification / file-delivery buttons.
+- **Force-Join Gate (`FORCE_JOIN_CHANNEL`):** Verifies sponsor-channel membership on every request and re-prompts if a user leaves.
+- **VIP System (`/vip`, `/redeem`) & Priority Queue:** Higher daily quotas, single-use `VIP-XXXXXXXX` redeem codes, and priority queue scheduling.
+- **Admin Panel (`/admin`):** Live stats, user lookup, VIP grant/revoke, code generation, ban/unban, broadcast, channel health check/purge, and runtime settings.
 
 ---
 

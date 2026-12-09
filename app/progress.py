@@ -80,3 +80,15 @@ class ProgressReporter:
     def get_rendered_text(self) -> str:
         """Return the plain-text lines of all progress steps sent to the user."""
         return "\n".join(self.events)
+
+
+
+@dataclass
+class MirroredProgressReporter:
+    """Mirrors reports across multiple ProgressReporters."""
+
+    reporters: tuple[ProgressReporter, ...]
+
+    async def report(self, *args, **kwargs) -> None:
+        for r in self.reporters:
+            await r.report(*args, **kwargs)

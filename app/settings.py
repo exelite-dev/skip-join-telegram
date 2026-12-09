@@ -1,6 +1,7 @@
 """Configuration parsers and validators for the automation runtime."""
 
 from __future__ import annotations
+from urllib.parse import urlparse
 
 
 def parse_retry_delay(value: str | None) -> float:
@@ -37,3 +38,20 @@ def parse_int_setting(value: str | None, default: int) -> int:
         return int(value or default)
     except ValueError:
         return default
+
+
+def parse_proxy(value: str | None) -> dict | None:
+    """Parse optional proxy URL (e.g. socks5://127.0.0.1:10808 or http://127.0.0.1:8080)."""
+    if not value or not value.strip():
+        return None
+    parsed = urlparse(value.strip())
+    proxy_type = parsed.scheme.lower()
+    if proxy_type not in {"socks5", "socks4", "http"}:
+        return None
+    return {
+        "proxy_type": proxy_type,
+        "addr": parsed.hostname,
+        "port": parsed.port or (1080 if "socks" in proxy_type else 8080),
+        "username": parsed.username,
+        "password": parsed.password,
+    }

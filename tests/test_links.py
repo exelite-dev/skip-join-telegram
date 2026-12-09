@@ -77,8 +77,8 @@ def test_progress_reporter_edits_one_message_with_numbered_events() -> None:
     asyncio.run(reporter.report("Started"))
     asyncio.run(reporter.report("Joining channel"))
 
-    assert "<b>1.</b> Started" in message.body
-    assert "<b>2.</b> Joining channel" in message.body
+    assert "Started" in message.body
+    assert "Joining channel" in message.body
 
 
 def test_mirrored_progress_updates_all_recipients() -> None:

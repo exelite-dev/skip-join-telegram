@@ -23,7 +23,8 @@ from telethon.tl.types import (
 
 DATA_FILE = Path("data/joined_channels.json")
 BOTS_FILE = Path("data/interacted_bots.json")
-LEAVE_AFTER_SECONDS = 24 * 3600  # 24 hours
+import os
+LEAVE_AFTER_SECONDS = int(os.environ.get('LEAVE_AFTER_SECONDS', str(24 * 3600)))
 
 
 @dataclass
